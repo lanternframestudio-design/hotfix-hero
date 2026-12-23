@@ -13,7 +13,11 @@ npm test          # checks the outcome of every slider value
 npm run build     # type-check and build to dist/
 ```
 
-Vercel detects the Vite preset automatically; no configuration is needed.
+Every push to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`). The repository
+needs Settings > Pages > Source set to "GitHub Actions" once.
+
+`base` in `vite.config.ts` is `/hotfix-hero/` to match the Pages URL. To host at a domain root instead,
+such as on Vercel, build with `npm run build -- --base=/`.
 
 ## How it works
 

@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-ground: #0a0e16;
+  --color-panel: #121826;
+  --color-raised: #1b2335;
+  --color-line: #28324a;
+  --color-ink: #e6ebf5;
+  --color-dim: #97a3bb;
+
+  --color-c9: #00aeef;
+  --color-c9-ice: #a6e4ff;
+  --color-jb: #8b6cff;
+  --color-jb-ice: #c8b8ff;
+  --color-magenta: #ff318c;
+  --color-blade: #ff4356;
+  --color-blade-ice: #ff98a2;
+
+  /* Editor syntax, after the JetBrains dark scheme */
+  --color-kw: #cf8e6d;
+  --color-prop: #c77dbb;
+  --color-num: #2fc3d1;
+  --color-note: #8791a5;
+
+  --animate-verdict: verdict 380ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+@keyframes verdict {
+  from { opacity: 0; transform: translateX(-20px); }
+}
+
+@layer base {
+  html { background: var(--color-ground); color: var(--color-ink); color-scheme: dark; -webkit-tap-highlight-color: transparent; }
+  body { min-height: 100dvh; overscroll-behavior: none; }
+  button { cursor: pointer; touch-action: manipulation; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 2px solid var(--color-c9-ice); outline-offset: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
+
+/* The slider is oversized on purpose: it is the main control on a booth touchscreen. */
+.cooldown-slider {
+  --fill: 0%;
+  appearance: none;
+  width: 100%;
+  height: 48px;
+  background: transparent;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.cooldown-slider:active { cursor: grabbing; }
+.cooldown-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--color-jb) var(--fill), var(--color-line) var(--fill));
+}
+.cooldown-slider::-moz-range-track { height: 8px; border-radius: 4px; background: var(--color-line); }
+.cooldown-slider::-moz-range-progress { height: 8px; border-radius: 4px; background: var(--color-jb); }
+.cooldown-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  margin-top: -11px;
+  border-radius: 50%;
+  border: 5px solid var(--color-jb);
+  background: var(--color-ink);
+}
+.cooldown-slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 5px solid var(--color-jb);
+  background: var(--color-ink);
+}
+.cooldown-slider:focus-visible { outline-offset: 0; border-radius: 8px; }
